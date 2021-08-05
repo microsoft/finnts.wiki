@@ -43,8 +43,7 @@ FinnTS exposes a single ```forecast_time_series``` function that uses ensemble t
 | simple_select          |   ```recipes::recipe(Target ~ ., data = train_data %>% dplyr::select(-Combo))```                        |
 | step_mutate            |   ```recipes::step_mutate(Date_Adj = Date %m+% months(fiscal_year_start-1))```                          |
 | time_series_signature  |   ```timetk::step_timeseries_signature(Date_Adj)```                                                     |
-| mutate_adj_half        |   ```recipes::step_mutate(Date_Adj_half_factor = as.factor(Date_Adj_half),Date_Adj_quarter_factor =```  | 
-|                        |   ```as.factor(Date_Adj_quarter))```                                                                    |
+| mutate_adj_half        |   ```recipes::step_mutate(Date_Adj_half_factor = as.factor(Date_Adj_half),Date_Adj_quarter_factor = as.factor(Date_Adj_quarter))```  | 
 | rm_date	         |   ```recipes::step_rm(matches(date_rm_regex_final), Date)```                                            |
 | rm_date_adj_num        |   ```recipes::step_rm(matches(date_rm_regex_final), Date, Date_Adj)```                                  |
 | rm_date_adj_num        |   ```recipes::step_rm(matches(date_rm_regex_final), Date, Date_Adj, Date_Adj_index.num)```              |
